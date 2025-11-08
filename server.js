@@ -41,7 +41,7 @@ if (fs.existsSync(TASKS_FILE)) {
 passport.use(new GoogleStrategy({
   clientID: '253290522973-js90i72p0lvt82kst09qci72rhph0fqg.apps.googleusercontent.com',  
   clientSecret: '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',    
-  callbackURL: 'http://localhost:3000/auth/google/callback'
+  callbackURL: 'htpps://imugi-843f.vercel.app/auth/google/callback'
 }, (accessToken, refreshToken, profile, done) => {
   let user = users.find(u => u.googleId === profile.id);
   
