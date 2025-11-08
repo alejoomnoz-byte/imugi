@@ -1,0 +1,128 @@
+[
+  {
+    "titulo": "papear en ingles",
+    "completada": true,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-06T03:30:05.126Z",
+    "id": 1762399805135,
+    "userId": "1762399682629",
+    "createdAt": "2025-11-06T03:30:05.135Z",
+    "fechaCompletada": "2025-11-06T03:42:46.433Z"
+  },
+  {
+    "titulo": "el mundo",
+    "completada": true,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-06T04:10:34.194Z",
+    "id": 1762402234195,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-06T04:10:34.195Z",
+    "fechaCompletada": "2025-11-08T14:01:52.069Z"
+  },
+  {
+    "titulo": "jugar a la play",
+    "completada": true,
+    "prioridad": "baja",
+    "fechaCreacion": "2025-11-06T04:10:44.441Z",
+    "id": 1762402244442,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-06T04:10:44.442Z",
+    "fechaCompletada": "2025-11-08T13:45:47.386Z"
+  },
+  {
+    "titulo": "tomar te",
+    "completada": true,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-06T04:11:02.439Z",
+    "id": 1762402262440,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-06T04:11:02.440Z",
+    "fechaCompletada": "2025-11-08T13:18:53.105Z"
+  },
+  {
+    "titulo": "jugar al minecraft",
+    "completada": true,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-06T04:11:10.909Z",
+    "id": 1762402270910,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-06T04:11:10.910Z",
+    "fechaCompletada": "2025-11-08T13:25:12.801Z"
+  },
+  {
+    "titulo": "andar en patineta",
+    "completada": false,
+    "prioridad": "media",
+    "fechaCreacion": "2025-11-08T13:18:44.201Z",
+    "id": 1762607924202,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-08T13:18:44.202Z",
+    "fechaCompletada": null
+  },
+  {
+    "titulo": "tender mi cama",
+    "completada": false,
+    "prioridad": "media",
+    "fechaCreacion": "2025-11-08T14:01:44.501Z",
+    "id": 1762610504502,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-08T14:01:44.502Z",
+    "fechaCompletada": null
+  },
+  {
+    "titulo": "lavar los platos",
+    "completada": true,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-08T14:02:05.840Z",
+    "id": 1762610525841,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-08T14:02:05.841Z",
+    "fechaCompletada": "2025-11-08T14:02:25.872Z"
+  },
+  {
+    "titulo": "tomar te",
+    "completada": false,
+    "prioridad": "baja",
+    "fechaCreacion": "2025-11-08T14:02:13.968Z",
+    "id": 1762610533968,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-08T14:02:13.968Z"
+  },
+  {
+    "titulo": "ir al cine",
+    "completada": false,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-08T14:02:20.382Z",
+    "id": 1762610540383,
+    "userId": "1762399915012",
+    "createdAt": "2025-11-08T14:02:20.383Z",
+    "fechaCompletada": null
+  },
+  {
+    "titulo": "jugar al minecraft",
+    "completada": false,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-08T14:11:39.559Z",
+    "id": 1762611099560,
+    "userId": "1762399682629",
+    "createdAt": "2025-11-08T14:11:39.560Z"
+  },
+  {
+    "titulo": "ser mas productivo",
+    "completada": false,
+    "prioridad": "alta",
+    "fechaCreacion": "2025-11-08T14:11:47.233Z",
+    "id": 1762611107235,
+    "userId": "1762399682629",
+    "createdAt": "2025-11-08T14:11:47.235Z"
+  },
+  {
+    "titulo": "limpiar toda la casa",
+    "completada": false,
+    "prioridad": "baja",
+    "fechaCreacion": "2025-11-08T14:12:57.919Z",
+    "id": 1762611177920,
+    "userId": "1762399682629",
+    "createdAt": "2025-11-08T14:12:57.920Z"
+  }
+]

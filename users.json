@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1762399682629",
+    "googleId": "113680732766102859862",
+    "name": "Fran A.M",
+    "email": "lucasfancisco42@gmail.com",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocLcJthUfJvFv5dVypxYFWu1RpSty1ffZ6iSEHsB2lyu6Dc6LA=s96-c",
+    "friends": [
+      "1762399915012"
+    ],
+    "createdAt": "2025-11-06T03:28:02.629Z"
+  },
+  {
+    "id": "1762399915012",
+    "googleId": "117622388030963393299",
+    "name": "Fran",
+    "email": "alejoo.mnoz@gmail.com",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocIPN5ggYEsvuk9KtKnQwxVt8mp_ujrRJkYH_WcBHn-1kWMrCW0=s96-c",
+    "friends": [
+      "1762399682629"
+    ],
+    "createdAt": "2025-11-06T03:31:55.012Z"
+  }
+]

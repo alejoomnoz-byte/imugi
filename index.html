@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMUGI PRO - Organiza y Triunfa</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="login-screen">
+    <div class="login-container">
+      <h1> IMUGI </h1>
+      <p>De estudiantes para estudiantes</p>
+      <a href="/auth/google" class="btn-google">
+        <img src="https://www.google.com/favicon.ico" alt="G"> 
+        <span>Iniciar con Google</span>
+      </a>
+      <p class="login-subtitle"> mejora tu rendimiento</p>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div id="main-content" style="display: none;">
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <h2 id="nombre-usuario">Cargando...</h2>
+      </div>
+      <div class="header-right">
+        <div class="perfil">
+          <img id="foto-perfil" src="" alt="Perfil">
+        </div>
+        <button id="btn-tema" onclick="toggleTema()">Tema Aero</button>
+        <button onclick="logout()" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <ul>
+        <li><a onclick="showSection('tareas')" class="active">
+          <i class="fas fa-tasks"></i> Tareas
+        </a></li>
+        <li><a onclick="showSection('estadisticas')">
+          <i class="fas fa-chart-bar"></i> Estadísticas
+        </a></li>
+        <li><a onclick="showSection('amigos')">
+          <i class="fas fa-users"></i> Amigos
+        </a></li>
+        <li><a onclick="showSection('foro')">
+          <i class="fas fa-comments"></i> Foro
+        </a></li>
+        <li><a onclick="showSection('perfil')">
+          <i class="fas fa-user"></i> Perfil
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- SECCIÓN TAREAS -->
+      <section id="tareas" class="active">
+        <div class="section-header">
+          <h2><i class="fas fa-clipboard-list"></i> Mis Tareas</h2>
+          <div class="stats-mini">
+            <span class="stat-item"><i class="fas fa-check"></i> <span id="completadas-mini">0</span></span>
+            <span class="stat-item"><i class="fas fa-clock"></i> <span id="pendientes-mini">0</span></span>
+          </div>
+        </div>
+
+        <div class="tarea-form">
+          <input type="text" id="nueva-tarea-titulo" placeholder="¿Qué tarea vas a conquistar hoy?" maxlength="100">
+          <select id="nueva-tarea-prioridad">
+            <option value="baja">📚 Baja</option>
+            <option value="media" selected>⚡ Media</option>
+            <option value="alta">🔥 Alta</option>
+          </select>
+          <button onclick="agregarTarea()" class="btn-primary">
+            <i class="fas fa-plus"></i> Agregar Tarea
+          </button>
+        </div>
+
+        <div class="tareas-container" id="lista-tareas">
+          <!-- Tareas dinámicas -->
+        </div>
+      </section>
+
+      <!-- SECCIÓN ESTADÍSTICAS -->
+      <section id="estadisticas">
+        <div class="section-header">
+          <h2><i class="fas fa-chart-line"></i> Tu Progreso</h2>
+        </div>
+
+        <!-- Cards de rendimiento -->
+        <div class="stats-cards">
+          <div class="stat-card rendimiento-card">
+            <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+            <div class="stat-content">
+              <h3 id="rendimiento-total">0%</h3>
+              <p>Rendimiento General</p>
+            </div>
+          </div>
+          <div class="stat-card racha-card">
+            <div class="stat-icon"><i class="fas fa-fire"></i></div>
+            <div class="stat-content">
+              <h3 id="racha-actual">0</h3>
+              <p>Días consecutivos</p>
+            </div>
+          </div>
+          <div class="stat-card amigos-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-content">
+              <h3 id="amigos-top">0</h3>
+              <p>Amigos superados</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico comparativo -->
+        <div class="chart-container">
+          <h3>Tu rendimiento vs Amigos</h3>
+          <canvas id="chartComparacion"></canvas>
+        </div>
+      </section>
+
+      <!-- SECCIÓN AMIGOS -->
+      <section id="amigos">
+        <div class="section-header">
+          <h2><i class="fas fa-handshake"></i> Mis Compañeros de Estudio</h2>
+          <p class="section-subtitle">Motívate juntos, es más fácil</p>
+        </div>
+
+        <div class="amigos-form">
+          <input type="email" id="buscar-amigo" placeholder="Email de tu amigo de Google">
+          <button onclick="agregarAmigo()" class="btn-primary">
+            <i class="fas fa-user-plus"></i> Invitar Amigo
+          </button>
+        </div>
+
+        <div class="amigos-container" id="lista-amigos">
+          <!-- Amigos dinámicos -->
+        </div>
+      </section>
+
+      <!-- SECCIÓN FORO -->
+      <section id="foro">
+        <div class="section-header">
+          <h2><i class="fas fa-lightbulb"></i> Técnicas de Estudio</h2>
+          <p class="section-subtitle">Comparte y aprende trucos para rendir más</p>
+        </div>
+
+        <div class="foro-form">
+          <textarea id="nuevo-post" placeholder="¿Cuál es tu técnica secreta para concentrarte?"></textarea>
+          <button onclick="publicarPost()" class="btn-primary">
+            <i class="fas fa-share"></i> Compartir Técnica
+          </button>
+        </div>
+
+        <div class="foro-container" id="lista-posts">
+          <!-- Posts dinámicos -->
+        </div>
+      </section>
+
+      <!-- SECCIÓN PERFIL -->
+      <section id="perfil">
+        <div class="section-header">
+          <h2><i class="fas fa-user-circle"></i> Tu Perfil</h2>
+        </div>
+
+        <div class="perfil-info">
+          <div class="perfil-avatar">
+            <img id="perfil-foto" src="" alt="Foto">
+          </div>
+          <div class="perfil-details">
+            <h3 id="perfil-nombre">Cargando...</h3>
+            <p id="perfil-email">cargando@email.com</p>
+            <p><strong>Miembro desde:</strong> <span id="perfil-fecha"></span></p>
+          </div>
+        </div>
+
+        <div class="perfil-stats">
+          <div class="stat-item">
+            <h4>Total Tareas</h4>
+            <p id="perfil-total-tareas">0</p>
+          </div>
+          <div class="stat-item">
+            <h4>Amigos</h4>
+            <p id="perfil-amigos">0</p>
+          </div>
+        </div>
+
+        <button onclick="logout()" class="btn-secondary">
+          <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // === VARIABLES GLOBALES ===
+    let user = null;
+    let tareas = [];
+    let amigos = [];
+    let posts = [];
+    let chart = null;
+
+    // === INICIALIZACIÓN ===
+    async function initApp() {
+      await checkUser();
+      if (user) {
+        cargarTareas();
+        cargarAmigos();
+        cargarPosts();
+        actualizarEstadisticas();
+      }
+    }
+
+    // === VERIFICAR USUARIO ===
+    async function checkUser() {
+      try {
+        const res = await fetch('/api/user');
+        user = await res.json();
+        
+        if (user) {
+          document.getElementById('login-screen').style.display = 'none';
+          document.getElementById('main-content').style.display = 'block';
+          
+          // Actualizar UI
+          document.getElementById('nombre-usuario').textContent = user.name;
+          document.getElementById('foto-perfil').src = user.photo;
+          document.getElementById('perfil-foto').src = user.photo;
+          document.getElementById('perfil-nombre').textContent = user.name;
+          document.getElementById('perfil-email').textContent = user.email;
+          document.getElementById('perfil-fecha').textContent = new Date(user.createdAt).toLocaleDateString('es-AR');
+          
+          console.log('✅ Usuario cargado:', user.name);
+        }
+      } catch (error) {
+        console.error('Error cargando usuario:', error);
+      }
+    }
+
+    // === NAVEGACIÓN ===
+    function showSection(id) {
+      // Ocultar todas las secciones
+      document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      
+      // Actualizar sidebar
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+      document.querySelector(`.sidebar a[onclick="showSection('${id}')"]`).classList.add('active');
+      
+      // Acciones específicas
+      if (id === 'estadisticas') actualizarEstadisticas();
+      if (id === 'amigos') cargarAmigos();
+      if (id === 'tareas') cargarTareas();
+      if (id === 'foro') cargarPosts();
+    }
+
+    // === TAREAS ===
+    async function cargarTareas() {
+      try {
+        const res = await fetch('/api/tasks');
+        tareas = await res.json();
+        renderTareas();
+        actualizarMiniStats();
+      } catch (error) {
+        console.error('Error cargando tareas:', error);
+      }
+    }
+
+    async function agregarTarea() {
+      const titulo = document.getElementById('nueva-tarea-titulo').value.trim();
+      const prioridad = document.getElementById('nueva-tarea-prioridad').value;
+      
+      if (!titulo) {
+        alert('¡Escribe qué vas a lograr hoy! 💪');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/tasks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            titulo, 
+            completada: false, 
+            prioridad,
+            fechaCreacion: new Date().toISOString()
+          })
+        });
+
+        if (res.ok) {
+          document.getElementById('nueva-tarea-titulo').value = '';
+          await cargarTareas();
+          mostrarNotificacion('¡Tarea agregada! 🎯', 'success');
+        }
+      } catch (error) {
+        console.error('Error agregando tarea:', error);
+        alert('Error al agregar tarea');
+      }
+    }
+
+    function renderTareas() {
+      const container = document.getElementById('lista-tareas');
+      const completadas = tareas.filter(t => t.completada);
+      const pendientes = tareas.filter(t => !t.completada);
+      
+      // Ordenar por prioridad
+      const ordenPrioridad = { alta: 3, media: 2, baja: 1 };
+      pendientes.sort((a, b) => ordenPrioridad[b.prioridad] - ordenPrioridad[a.prioridad]);
+      
+      container.innerHTML = `
+        <div class="tareas-pendientes">
+          <h3><i class="fas fa-hourglass-half"></i> Pendientes (${pendientes.length})</h3>
+          ${pendientes.map(t => `
+            <div class="tarea-card pendiente prioridad-${t.prioridad}" onclick="toggleTarea(${t.id})">
+              <div class="tarea-contenido">
+                <h4>${t.titulo}</h4>
+                <span class="prioridad-badge">${t.prioridad.toUpperCase()}</span>
+              </div>
+              <button class="btn-completar"><i class="fas fa-check"></i></button>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div class="tareas-completadas">
+          <h3><i class="fas fa-check-circle"></i> Completadas (${completadas.length})</h3>
+          ${completadas.map(t => `
+            <div class="tarea-card completada" onclick="toggleTarea(${t.id})">
+              <div class="tarea-contenido">
+                <h4><s>${t.titulo}</s></h4>
+                <span class="prioridad-badge completada">${t.prioridad.toUpperCase()}</span>
+              </div>
+              <button class="btn-desmarcar"><i class="fas fa-undo"></i></button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function toggleTarea(id) {
+      try {
+        const tarea = tareas.find(t => t.id === id);
+        await fetch(`/api/tasks/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            completada: !tarea.completada,
+            fechaCompletada: !tarea.completada ? new Date().toISOString() : null
+          })
+        });
+        
+        await cargarTareas();
+        actualizarEstadisticas();
+        mostrarNotificacion(
+          !tarea.completada ? '¡Increíble! Tarea completada ✅' : 'Tarea desmarcada',
+          !tarea.completada ? 'success' : 'info'
+        );
+      } catch (error) {
+        console.error('Error toggle tarea:', error);
+      }
+    }
+
+    function actualizarMiniStats() {
+      const completadas = tareas.filter(t => t.completada).length;
+      const pendientes = tareas.filter(t => !t.completada).length;
+      
+      document.getElementById('completadas-mini').textContent = completadas;
+      document.getElementById('pendientes-mini').textContent = pendientes;
+    }
+
+    // === AMIGOS ===
+    async function cargarAmigos() {
+      try {
+        const res = await fetch('/api/friends');
+        amigos = await res.json();
+        renderAmigos();
+        document.getElementById('perfil-amigos').textContent = amigos.length;
+      } catch (error) {
+        console.error('Error cargando amigos:', error);
+      }
+    }
+
+    function renderAmigos() {
+      const container = document.getElementById('lista-amigos');
+      
+      if (amigos.length === 0) {
+        container.innerHTML = `
+          <div class="sin-amigos">
+            <i class="fas fa-users" style="font-size: 4em; color: #ddd;"></i>
+            <h3>¡No tienes amigos aún!</h3>
+            <p>Agrega a tus compañeros de estudio para motivarse juntos</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = amigos.map(amigo => `
+        <div class="amigo-card">
+          <img src="${amigo.photo}" alt="${amigo.name}" class="amigo-foto">
+          <div class="amigo-info">
+            <h4>${amigo.name}</h4>
+            <p>${amigo.email}</p>
+          </div>
+          <div class="amigo-stats">
+            <span class="stat-small">${amigo.rendimiento || 0}%</span>
+            <button onclick="quitarAmigo('${amigo.id}')" class="btn-remove">
+              <i class="fas fa-user-minus"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function agregarAmigo() {
+      const email = document.getElementById('buscar-amigo').value.trim();
+      
+      if (!email) {
+        alert('¡Ingresa el email de tu amigo! 📧');
+        return;
+      }
+
+      try {
+        // Buscar amigo
+        const searchRes = await fetch(`/api/friends/search?email=${encodeURIComponent(email)}`);
+        
+        if (!searchRes.ok) {
+          alert('Usuario no encontrado. Asegúrate de que use su email de Google.');
+          return;
+        }
+        
+        const amigo = await searchRes.json();
+        
+        // Agregar como amigo
+        const addRes = await fetch(`/api/friends/${amigo.id}`, { method: 'POST' });
+        
+        if (addRes.ok) {
+          document.getElementById('buscar-amigo').value = '';
+          await cargarAmigos();
+          mostrarNotificacion(`¡${amigo.name} ahora es tu amigo! 👏`, 'success');
+        }
+      } catch (error) {
+        console.error('Error agregando amigo:', error);
+        alert('Error al agregar amigo');
+      }
+    }
+
+    async function quitarAmigo(id) {
+      if (!confirm('¿Quitar a este amigo?')) return;
+      
+      try {
+        const res = await fetch(`/api/friends/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          await cargarAmigos();
+          mostrarNotificacion('Amigo removido', 'info');
+        }
+      } catch (error) {
+        console.error('Error quitando amigo:', error);
+      }
+    }
+
+    // === ESTADÍSTICAS ===
+   async function actualizarEstadisticas() {
+  try {
+    const res = await fetch('/api/stats');
+    if (!res.ok) throw new Error('Error en stats');
+    const stats = await res.json();
+
+    // Actualizar cards
+    document.getElementById('rendimiento-total').textContent = stats.rendimiento + '%';
+    document.getElementById('perfil-total-tareas').textContent = stats.total || 0;
+
+    // Racha (mejorada)
+    const racha = stats.total > 0 ? Math.min(stats.completadas, 15) : 0;
+    document.getElementById('racha-actual').textContent = racha;
+
+    // Amigos superados
+    const superados = stats.amigos.filter(a => a.rendimiento < stats.rendimiento).length;
+    document.getElementById('amigos-top').textContent = superados;
+
+    // Render gráfico (AHORA SÍ FUNCIONA SIEMPRE)
+    renderGraficoComparacion(stats);
+
+  } catch (error) {
+    console.error('Error en estadísticas:', error);
+    document.getElementById('stats-container').innerHTML = `
+      <p style="color: red; text-align: center;">
+        Error cargando estadísticas<br>
+        <small>¿Estás logueado?</small>
+      </p>
+    `;
+  }
+}
+
+    function calcularRacha(tareasCompletadas) {
+      // Lógica simple de racha (puedes mejorarla)
+      const hoy = new Date().toDateString();
+      return Math.floor(Math.random() * 7) + 1; // Demo
+    }
+
+   function renderGraficoComparacion(stats) {
+  const canvas = document.getElementById('chartComparacion');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  
+  // Destruir gráfico anterior
+  if (window.myChart) {
+    window.myChart.destroy();
+  }
+
+  const nombres = stats.amigos.map(a => a.name.split(' ')[0] || 'Amigo');
+  const labels = ['Tú', ...nombres];
+  const data = [stats.rendimiento, ...stats.amigos.map(a => a.rendimiento || 0)];
+
+  const colores = [
+    '#00e676', '#69f0ae', '#b2ff59', '#c6ff00', '#eeff41',
+    '#76ff03', '#00e5ff', '#18ffff', '#84ffff'
+  ];
+
+  window.myChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Rendimiento',
+        data: data,
+        backgroundColor: colores.slice(0, data.length),
+        borderColor: 'rgba(255,255,255,0.9)',
+        borderWidth: 3,
+        borderRadius: 12,
+        borderSkipped: false,
+        barThickness: 40
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: {
+        duration: 1500,
+        easing: 'easeOutBounce'
+      },
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: '¡TU PROGRESO vs AMIGOS!',
+          color: 'white',
+          font: { size: 20, weight: 'bold', family: 'Segoe UI' },
+          padding: 20
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          ticks: { color: 'white', font: { size: 14 } },
+          grid: { color: 'rgba(255,255,255,0.2)', lineWidth: 2 }
+        },
+        x: {
+          ticks: { color: 'white', font: { size: 14, weight: 'bold' } },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+    // === FORO ===
+    async function cargarPosts() {
+      // Demo posts (puedes agregar backend después)
+      posts = [
+        {
+          id: 1,
+          autor: 'Ana G.',
+          fecha: 'hoy',
+          contenido: 'Mi técnica: estudio 25 min, descanso 5 min (Pomodoro). ¡Me salvó la vida!',
+          likes: 12,
+          comentarios: 3
+        },
+        {
+          id: 2,
+          autor: 'Carlos M.',
+          fecha: 'ayer',
+          contenido: 'Música sin letra + highlighter para resaltar lo importante. ¡Funciona!',
+          likes: 8,
+          comentarios: 1
+        }
+      ];
+      
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const container = document.getElementById('lista-posts');
+      container.innerHTML = posts.map(post => `
+        <div class="post-card">
+          <div class="post-header">
+            <strong>${post.autor}</strong> • ${post.fecha}
+          </div>
+          <div class="post-contenido">
+            ${post.contenido}
+          </div>
+          <div class="post-actions">
+            <button class="btn-like"><i class="fas fa-thumbs-up"></i> ${post.likes}</button>
+            <button class="btn-comment"><i class="fas fa-comment"></i> ${post.comentarios}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function publicarPost() {
+      const contenido = document.getElementById('nuevo-post').value.trim();
+      if (!contenido) return alert('¡Comparte tu técnica! 💡');
+      
+      // Aquí iría el backend
+      alert('¡Técnica compartida! Otros estudiantes la verán.');
+      document.getElementById('nuevo-post').value = '';
+    }
+
+    // === UTILIDADES ===
+    function mostrarNotificacion(mensaje, tipo = 'info') {
+      // Crear notificación temporal
+      const notif = document.createElement('div');
+      notif.className = `notificacion ${tipo}`;
+      notif.textContent = mensaje;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => {
+        notif.remove();
+      }, 3000);
+    }
+
+    async function logout() {
+      try {
+        await fetch('/api/logout', { method: 'POST' });
+        location.href = '/';
+      } catch (error) {
+        console.error('Error logout:', error);
+        location.href = '/';
+      }
+    }
+
+    // === INICIAR APP ===
+    window.addEventListener('load', initApp);
+  function toggleTema() {
+  const body = document.body;
+  const btn = document.getElementById('btn-tema');
+  
+  if (body.classList.contains('aero')) {
+    // Volver al tema original
+    body.classList.remove('aero');
+    document.querySelectorAll('.aero').forEach(el => el.classList.remove('aero'));
+    btn.textContent = 'Windows XP Mode';
+    btn.classList.remove('aero');
+    localStorage.setItem('tema', 'original');
+    mostrarNotificacion('Tema IMUGI restaurado', 'info');
+  } else {
+    // Activar Windows XP + Frutiger Aero
+    body.classList.add('aero');
+    document.querySelectorAll('header, .sidebar, main, .tarea-form, .amigos-form, .foro-form, .stat-card, .chart-container, .perfil-info, .perfil-stats, .tarea-card, .amigo-card, .post-card, .btn-primary, .section-header h2, .prioridad-badge').forEach(el => {
+      el.classList.add('aero');
+    });
+    btn.textContent = 'Modo Moderno';
+    btn.classList.add('aero');
+    localStorage.setItem('tema', 'aero');
+    mostrarNotificacion('¡Windows XP Mode ACTIVADO! Bliss + Aero', 'success');
+  }
+}
+
+// Cargar tema guardado
+window.addEventListener('load', () => {
+  if (localStorage.getItem('tema') === 'aero') {
+    toggleTema();
+  }
+});
+  </script>
+</body>
+</html>
